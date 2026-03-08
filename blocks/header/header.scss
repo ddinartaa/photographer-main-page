@@ -1,0 +1,249 @@
+@use '../../variables/colors.scss' as *;
+
+// .header {
+//     display: flex;
+//     justify-content: space-between;
+//     position: relative;
+// }
+
+// .header__logo {
+//     width: 50px;
+//     display: flex;
+//     align-items: center;
+// }
+
+// .header__logo-img {
+//     width: 100%;
+// }
+
+// .header__nav {
+//     display: flex;
+//     justify-content: center;
+//     transition: all 0.3s ease;
+// }
+// .header__link {
+//     color: $blue-color;
+//     margin: 0 10px;
+//     text-decoration: none;
+// }
+// .header__link_bold {
+//     font-weight: bold;
+// }
+
+
+// /* Стили для иконки бургера (по умолчанию скрыта) */
+// .header__burger {
+//     display: none;
+//     flex-direction: column;
+//     cursor: pointer;
+// }
+  
+// .header__burger span {
+//     width: 250px;
+//     height: 3px;
+//     background-color: $blue-color;
+//     margin: 4px 0;
+//     transition: 0.3s;
+// }
+
+// .burger-menu.active div:nth-child(1) {
+//   transform: translateY(8px) rotate(45deg);
+// }
+// .header__burger.active span:nth-child(2) {
+//     opacity: 0;
+// }
+// .header__burger.active span:nth-child(3) {
+//     transform: translateY(-8px) rotate(-45deg);
+// }
+
+
+// /* Медиа-запрос для экранов до 900px */
+// @media (max-width: 900px) {
+// /* Скрываем навигацию по умолчанию */
+//     .header__nav {
+//         display: none;
+//         flex-direction: column;
+//         position: absolute;
+//         top: 100%;
+//         right: 0;
+//         background-color: #fff;
+//         width: 100%;
+//         box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+//     }
+    
+//     /* Показываем бургер-иконку */
+//     .header__burger {
+//       display: block;
+//     }
+    
+//     /* Если меню активно, показываем его */
+//     .header__nav.active {
+//       display: block;
+//     }
+//   }
+
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  position: relative;
+  background: #fff;
+  z-index: 10;
+}
+
+/* Бургер */
+.header__burger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  width: 30px;
+  height: 24px;
+  cursor: pointer;
+  z-index: 20;
+}
+
+.header__burger span {
+  height: 3px;
+  width: 100%;
+  background-color: $blue-color;  
+  border-radius: 2px;
+  transition: 0.4s;
+}
+
+/* Меню */
+.header__nav {
+  display: flex;
+  gap: 20px;
+}
+
+.header__link {
+  text-decoration: none;
+  color: #333;
+  font-weight: 500;
+}
+
+/* Мобильная адаптация */
+@media screen and (max-width: 900px) {
+  .header__burger {
+    display: flex;
+  }
+
+  .header__nav {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background: white;
+    flex-direction: column;
+    width: 100%;
+    padding: 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+  }
+
+  .header__nav.active {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  /* Анимация "крестика" */
+  .header__burger.active span:nth-child(1) {
+    transform: rotate(45deg) translateY(8px);
+  }
+
+  .header__burger.active span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .header__burger.active span:nth-child(3) {
+    transform: rotate(-45deg) translateY(-8px);
+  }
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  position: relative;
+  background: #fff;
+  z-index: 10;
+}
+
+/* Бургер */
+.header__burger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  width: 30px;
+  height: 24px;
+  cursor: pointer;
+  z-index: 20;
+}
+
+.header__burger span {
+  height: 3px;
+  width: 100%;
+  background: #000;
+  margin: 4px 0;
+  border-radius: 2px;
+  transition: 0.4s;
+}
+
+/* Меню */
+.header__nav {
+  display: flex;
+  gap: 20px;
+}
+
+.header__link {
+  text-decoration: none;
+  color: #333;
+  font-weight: 500;
+}
+
+/* Мобильная адаптация */
+@media screen and (max-width: 900px) {
+  .header__burger {
+    display: flex;
+  }
+
+  .header__nav {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background: white;
+    flex-direction: column;
+    width: 100%;
+    padding: 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+  }
+
+  .header__nav.active {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  /* Анимация "крестика" */
+  .header__burger.active span:nth-child(1) {
+    transform: rotate(45deg) translateY(8px);
+  }
+
+  .header__burger.active span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .header__burger.active span:nth-child(3) {
+    transform: rotate(-45deg) translateY(-8px);
+  }
+}

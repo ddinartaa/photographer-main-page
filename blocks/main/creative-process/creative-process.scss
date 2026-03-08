@@ -1,0 +1,49 @@
+@use '../../../variables/colors.scss' as *;
+
+.creative-process {
+    margin-top: 70px;
+    display: flex;
+}
+
+.creative-process__text {
+    flex: 2;
+}
+.creative-process__text {
+    h1 {
+        font-size: 65px;
+        margin: 0 0 30px 0;
+    }
+}
+
+.creative-process__img {
+    flex: 3;
+}
+
+.creative-process__img {
+    img {
+        width: 100%;
+    }
+}
+
+@media (max-width: 1100px) {
+    .creative-process__text {
+        h1 {
+            font-size: 50px;
+        }
+    }
+}
+@media (max-width: 900px) {
+    .creative-process {
+        flex-direction: column;
+    }
+    .creative-process__text {
+        margin-bottom: 50px;
+    }
+}
+@media (max-width: 550px) {
+    .creative-process__text {
+        h1 {
+            font-size: 40px;
+        }
+    }
+}
